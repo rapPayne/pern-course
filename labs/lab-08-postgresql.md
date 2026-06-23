@@ -207,7 +207,7 @@ Start the server:
 npm start
 ```
 
-**React app:** Open `movie-frontend/`. The movie list should render the same 10 movies, now served from PostgreSQL. The genre filter should still work.
+**React app:** Open `movie-frontend/`. The movie list should render the same 10 movies, now served from PostgreSQL. The genre filter should still work. Add a movie using the form, edit it, then delete it — confirm each operation persists to the database by checking with `GET /movies` in your API tool after each action.
 
 **Full route sweep with your API tool:**
 

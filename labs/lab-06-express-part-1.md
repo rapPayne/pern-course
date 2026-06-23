@@ -136,6 +136,12 @@ Open the component that owns the movies state — the one with `useState` holdin
 
 The fetch pattern was covered in Chapter 1 and is visible in `movie-frontend/src` from Lab 1.
 
+The fetch above wires up reading. Now wire the mutations the same way — use your AI coding assistant. Hand it the component and give it a prompt like this:
+
+*"The add, edit, and delete handlers in this component currently only update local state. Update them to call the API at `http://localhost:3001/movies` instead. The add handler should POST with the new movie as a JSON body and add the returned movie (which includes the generated id) to state. The edit handler should PATCH to `/movies/:id` with only the changed fields and replace the old entry in state with the returned movie. The delete handler should DELETE `/movies/:id` and remove that movie from state. Use `fetch` with `method`, `headers: { 'Content-Type': 'application/json' }`, and `body: JSON.stringify(...)` where needed."*
+
+Review the diff before accepting — you should see `fetch` calls with those options in each handler, and the local state updates should happen in `.then()` callbacks rather than directly.
+
 Start both servers — in two separate terminals:
 
 ```
@@ -150,11 +156,7 @@ npm run dev
 
 Open the React app. The movie list should render the same 10 movies — now served live from Express rather than hardcoded.
 
-Verify the mutation routes with your API testing tool:
-
-- **POST** `/movies` with a JSON body — confirm the new movie appears in `movies.json` and is returned with a generated id
-- **PATCH** `/movies/1` with `{ "watched": true }` — confirm only that field changed
-- **DELETE** `/movies/1` — confirm the movie is gone from subsequent `GET /movies`
+Use the React UI to add a movie, edit it, and delete it — confirm each change is reflected in the list immediately. Then confirm persistence: open `movies.json` and verify the final state matches what the UI shows.
 
 ## Challenge
 
