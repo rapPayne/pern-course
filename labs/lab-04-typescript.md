@@ -26,12 +26,15 @@ Add `tsconfig.json` to the root of `movie-api/`:
   "compilerOptions": {
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
-    "strict": false
+    "strict": false,
+    "types": ["node"]
   }
 }
 ```
 
 `strict: false` for now — you flip it in Exercise 4.
+
+VSCode may show a "No inputs were found" error on `tsconfig.json` at this point — that's expected. TypeScript can't find any `.ts` files yet because you haven't renamed them. It clears automatically in the next step.
 
 ### 2. Rename all files
 
@@ -44,7 +47,7 @@ Rename every `.js` file in `movie-api/` to `.ts`:
 - `test.js` → `test.ts`
 - `json-test.js` → `json-test.ts`
 
-**Leave all import paths exactly as they are.** Every `'./data.js'` stays `'./data.js'` — not `'./data.ts'`. Node 23+ resolves `./data.js` to `data.ts` at runtime. Changing the extension to `.ts` satisfies neither Node nor TypeScript's `NodeNext` resolver.
+Update any import paths that referenced `.js` files to use `.ts` instead — e.g. `'./data.js'` becomes `'./data.ts'`.
 
 Confirm nothing broke:
 
@@ -94,3 +97,7 @@ Prognosis Negative
 Cry, Cry Again
 The Other Side of Darkness
 ```
+
+## A note on the remaining labs
+
+The labs from here on are written in plain JavaScript. If you'd like to keep working in TypeScript, that's worth doing — converting each new file as you go is good practice for exactly the skills you just built. The instructions will still make sense; you'll just be writing `.ts` instead of `.js` and adding types as you go.

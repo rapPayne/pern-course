@@ -68,7 +68,7 @@ Create `controllers/movies.js`. At the top of the file, before any handler funct
 ```js
 import { readFile, writeFile } from 'fs/promises'
 
-const FILE = './movies.json'
+const FILE = '../movies.json'
 
 async function readMovies() {
   const raw = await readFile(FILE, 'utf-8')
