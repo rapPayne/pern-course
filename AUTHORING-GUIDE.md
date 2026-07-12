@@ -1,5 +1,4 @@
 # Authoring Guide
-## PERN Stack 3-Day Intensive
 
 These standards apply to every generated document — lab specs and lecture notes alike. Read this in full before generating any document.
 
@@ -81,7 +80,7 @@ Every chapter document must follow this structure exactly:
 ...
 
 ## Gotchas
-[Bulleted list of JS/Node-specific behaviors that will surprise developers coming from other languages. Each bullet names the gotcha, states the consequence of getting it wrong, and shows a minimal code example when the behavior is not obvious from a description alone. This section is required for every chapter — if there are no meaningful gotchas, reconsider whether the chapter is teaching the right things.]
+[Bulleted list of behaviors that will surprise developers coming from other languages. Each bullet names the gotcha, states the consequence of getting it wrong, and shows a minimal code example when the behavior is not obvious from a description alone. This section is required for every chapter — if there are no meaningful gotchas, reconsider whether the chapter is teaching the right things.]
 
 ## Quick Reference
 [A scannable syntax summary — a table, a short code block, or a tight bulleted list. No prose. This is the thing a student glances at during the lab when they can't remember exact syntax. If the chapter covers multiple distinct APIs or patterns, group them with short subheadings. Keep it dense — this is a reference card, not a tutorial.]
